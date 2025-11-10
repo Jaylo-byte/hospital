@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 600px;">
+    <h2>My Profile</h2>
+    <div class="card p-3 mt-3">
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Full Name:</strong> {{ user.get_full_name }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Phone:</strong> {{ user.phone }}</p>
+        <p><strong>Role:</strong> {{ user.role }}</p>
+        {% if user.avatar %}
+            <img src="{{ user.avatar.url }}" class="img-thumbnail" style="max-width:150px;" alt="Avatar">
+        {% endif %}
+        <a href="{% url 'accounts:profile_edit' %}" class="btn btn-primary mt-3">Edit Profile</a>
+    </div>
+</div>
+{% endblock %}

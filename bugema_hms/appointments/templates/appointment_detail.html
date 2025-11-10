@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Appointment Details{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h4>Appointment Details</h4>
+    </div>
+    <div class="card-body">
+      <p><strong>Doctor:</strong> {{ appointment.doctor.first_name }} {{ appointment.doctor.last_name }}</p>
+      <p><strong>Patient:</strong> {{ appointment.patient.first_name }} {{ appointment.patient.last_name }}</p>
+      <p><strong>Date:</strong> {{ appointment.date }}</p>
+      <p><strong>Time:</strong> {{ appointment.time }}</p>
+      <p><strong>Reason:</strong> {{ appointment.reason|default:"(No reason provided)" }}</p>
+      <p><strong>Status:</strong> 
+        {% if appointment.status == 'pending' %}
+          <span class="badge bg-warning text-dark">Pending</span>
+        {% elif appointment.status == 'confirmed' %}
+          <span class="badge bg-success">Confirmed</span>
+        {% elif appointment.status == 'cancelled' %}
+          <span class="badge bg-danger">Cancelled</span>
+        {% else %}
+          <span class="badge bg-secondary">Completed</span>
+        {% endif %}
+      </p>
+    </div>
+    <div class="card-footer">
+      <a href="{% url 'appointments:list' %}" class="btn btn-secondary">Back to List</a>
+      {% if user == appointment.patient and appointment.status != 'cancelled' %}
+        <a href="{% url 'appointments:edit' appointment.pk %}" class="btn btn-warning">Edit</a>
+        <form method="post" action="{% url 'appointments:cancel' appointment.pk %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger" onclick="return confirm('Cancel this appointment?');">Cancel</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
