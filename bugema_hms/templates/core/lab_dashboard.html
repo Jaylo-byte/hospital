@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Laboratory Dashboard</h2>
+
+  <div class="row g-4">
+    <!-- Total Tests Today -->
+    <div class="col-md-4">
+      <div class="card dashboard-card text-center p-4 bg-primary text-white">
+        <h4>Total Tests Today</h4>
+        <h2>{{ total_tests_today }}</h2>
+      </div>
+    </div>
+
+    <!-- Pending Tests -->
+    <div class="col-md-4">
+      <div class="card dashboard-card text-center p-4 bg-warning text-dark">
+        <h4>Pending Tests</h4>
+        <h2>{{ pending_tests }}</h2>
+      </div>
+    </div>
+
+    <!-- Completed Tests -->
+    <div class="col-md-4">
+      <div class="card dashboard-card text-center p-4 bg-success text-white">
+        <h4>Completed Tests</h4>
+        <h2>{{ completed_tests }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mt-4">
+    <!-- Quick Links -->
+    <div class="col-md-4">
+      <a href="{% url 'laboratory:all_tests' %}" class="card-link">
+        <div class="card dashboard-card text-center p-4">
+          <h5>Manage Lab Tests</h5>
+          <p>View, update, or add lab tests</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-4">
+      <a href="{% url 'laboratory:results' %}" class="card-link">
+        <div class="card dashboard-card text-center p-4">
+          <h5>Patient Results</h5>
+          <p>Check lab results for patients</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-4">
+      <a href="{% url 'laboratory:add_test' %}" class="card-link">
+        <div class="card dashboard-card text-center p-4">
+          <h5>Add New Test</h5>
+          <p>Register a new lab test</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

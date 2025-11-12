@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Pharmacy Dashboard</h2>
+
+  <div class="row g-4">
+    <!-- Total Medicines -->
+    <div class="col-md-4">
+      <div class="card dashboard-card text-center p-4 bg-primary text-white">
+        <h4>Total Medicines</h4>
+        <h2>{{ total_medicines }}</h2>
+      </div>
+    </div>
+
+    <!-- Low Stock Medicines -->
+    <div class="col-md-4">
+      <div class="card dashboard-card text-center p-4 bg-danger text-white">
+        <h4>Low Stock Medicines</h4>
+        <h2>{{ low_stock_medicines }}</h2>
+      </div>
+    </div>
+
+    <!-- Pending Medicine Bills -->
+    <div class="col-md-4">
+      <div class="card dashboard-card text-center p-4 bg-warning text-dark">
+        <h4>Pending Medicine Bills</h4>
+        <h2>{{ pending_bills }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mt-4">
+    <!-- Quick Links -->
+    <div class="col-md-4">
+      <a href="{% url 'pharmacy:inventory' %}" class="card-link">
+        <div class="card dashboard-card text-center p-4">
+          <h5>Manage Medicines</h5>
+          <p>View, add, update, or delete medicines</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-4">
+      <a href="{% url 'billing:medicine_bills' %}" class="card-link">
+        <div class="card dashboard-card text-center p-4">
+          <h5>Medicine Bills</h5>
+          <p>Check pending or paid medicine invoices</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-4">
+      <a href="{% url 'pharmacy:add_medicine' %}" class="card-link">
+        <div class="card dashboard-card text-center p-4">
+          <h5>Add New Medicine</h5>
+          <p>Quickly add medicines to stock</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

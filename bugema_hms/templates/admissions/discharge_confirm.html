@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card p-4">
+    <h4>Confirm Discharge</h4>
+    <p>Discharge patient <strong>{{ admission.patient.user.get_full_name }}</strong> from bed <strong>{{ admission.bed }}</strong>?</p>
+    <form method="post">{% csrf_token %}
+      <button class="btn btn-danger">Yes, Discharge</button>
+      <a href="{% url 'admissions:detail' admission.pk %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

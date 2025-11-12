@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Doctor Dashboard</h2>
+
+  <div class="row g-4">
+    <!-- My Patients -->
+    <div class="col-md-6">
+      <div class="card dashboard-card text-center p-4 bg-primary text-white">
+        <h4>My Patients</h4>
+        <h2>{{ my_patients_count }}</h2>
+      </div>
+    </div>
+
+    <!-- Appointments Today -->
+    <div class="col-md-6">
+      <div class="card dashboard-card text-center p-4 bg-success text-white">
+        <h4>Appointments Today</h4>
+        <h2>{{ appointments_today }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mt-4">
+    <!-- Quick Links -->
+    <div class="col-md-4">
+      <a href="{% url 'patients:all_patients' %}" class="card-link">
+        <div class="card dashboard-card text-center p-4">
+          <h5>My Patients</h5>
+          <p>View patient records and history</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-4">
+      <a href="{% url 'appointments:list' %}" class="card-link">
+        <div class="card dashboard-card text-center p-4">
+          <h5>Appointments</h5>
+          <p>View and manage appointments</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-4">
+      <a href="{% url 'laboratory:dashboard' %}" class="card-link">
+        <div class="card dashboard-card text-center p-4">
+          <h5>Lab Results</h5>
+          <p>View lab results of patients</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

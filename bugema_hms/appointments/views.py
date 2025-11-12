@@ -5,6 +5,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.utils import timezone
 from .models import Appointment
 from .forms import AppointmentForm
+from accounts.decorators import allowed_roles
 
 # ---------------------------------------------------
 # List of appointments (for both doctor & patient)

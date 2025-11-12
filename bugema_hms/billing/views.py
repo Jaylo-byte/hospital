@@ -5,7 +5,7 @@ from .models import Invoice
 from .forms import PaymentForm
 from .models import Invoice, InvoiceItem
 from .forms import InvoiceItemForm
-
+from accounts.decorators import allowed_roles
 
 
 @login_required
@@ -148,4 +148,57 @@ def download_invoice_pdf(request, pk):
     response['Content-Disposition'] = f'attachment; filename=invoice_{invoice.id}.pdf'
     response.write(pdf)
     return response
+
+from django.db.models import Sum, Count
+from django.db.models.functions import TruncMonth
+from django.utils.timezone import now
+import calendar
+
+@login_required
+@allowed_roles(['admin', 'receptionist', 'accountant'])
+def billing_dashboard(request):
+    # Only allow staff or admin users
+    if not request.user.is_staff and request.user.role != 'admin':
+        messages.warning(request, "Access denied. Only admins can view the billing dashboard.")
+        return redirect('billing:invoice_list')
+
+    # Key statistics
+    total_invoices = Invoice.objects.count()
+    total_revenue = Invoice.objects.filter(payment_status='paid').aggregate(total=Sum('total_amount'))['total'] or 0
+    pending_invoices = Invoice.objects.filter(payment_status='pending').count()
+    paid_invoices = Invoice.objects.filter(payment_status='paid').count()
+
+    # Payment method distribution
+    payment_data = Payment.objects.values('payment_method').annotate(total=Sum('amount_paid'))
+    payment_labels = [p['payment_method'].replace('_', ' ').title() for p in payment_data]
+    payment_values = [float(p['total']) for p in payment_data]
+
+    # Monthly revenue (for line chart)
+    current_year = now().year
+    monthly_data = (
+        Invoice.objects.filter(payment_status='paid', created_at__year=current_year)
+        .annotate(month=TruncMonth('created_at'))
+        .values('month')
+        .annotate(total=Sum('total_amount'))
+        .order_by('month')
+    )
+
+    months = []
+    monthly_totals = []
+    for entry in monthly_data:
+        month_name = calendar.month_abbr[entry['month'].month]
+        months.append(month_name)
+        monthly_totals.append(float(entry['total']))
+
+    context = {
+        'total_invoices': total_invoices,
+        'total_revenue': total_revenue,
+        'pending_invoices': pending_invoices,
+        'paid_invoices': paid_invoices,
+        'payment_labels': payment_labels,
+        'payment_values': payment_values,
+        'months': months,
+        'monthly_totals': monthly_totals,
+    }
+    return render(request, 'billing/dashboard.html', context)
 

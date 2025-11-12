@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Admissions</h2>
+  <div class="row g-3 mt-3">
+    {% for admission in admissions %}
+      <div class="col-md-4">
+        <a href="{% url 'admissions:detail' admission.id %}" class="card-link">
+          <div class="card p-3 dashboard-card">
+            <h5>{{ admission.patient.user.get_full_name }}</h5>
+            <p>Bed: {{ admission.bed }}</p>
+            <p>Admitted: {{ admission.admission_date|date:"d M Y" }}</p>
+            <p>Status: {% if admission.is_discharged %}<span class="badge bg-secondary">Discharged</span>{% else %}<span class="badge bg-success">Admitted</span>{% endif %}</p>
+          </div>
+        </a>
+      </div>
+    {% empty %}
+      <p class="text-muted">No admissions found.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Prescriptions{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h3 class="text-primary fw-bold mb-3">🧾 Prescriptions</h3>
+  <div class="text-end mb-3">
+    <a href="{% url 'pharmacy:prescribe_medicine' %}" class="btn btn-primary btn-sm">+ New Prescription</a>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover table-striped">
+      <thead class="table-primary">
+        <tr>
+          <th>Patient</th>
+          <th>Medicine</th>
+          <th>Dosage</th>
+          <th>Qty</th>
+          <th>Prescribed By</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for pres in prescriptions %}
+        <tr>
+          <td>{{ pres.patient.user.username }}</td>
+          <td>{{ pres.medicine.name }}</td>
+          <td>{{ pres.dosage }}</td>
+          <td>{{ pres.quantity_prescribed }}</td>
+          <td>{{ pres.prescribed_by.username }}</td>
+          <td>{{ pres.date_prescribed|date:"M d, Y" }}</td>
+          <td>
+            <a href="{% url 'pharmacy:dispense_medicine' pres.id %}" class="btn btn-success btn-sm">Dispense</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="text-center text-muted">No prescriptions yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

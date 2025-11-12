@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Receptionist Dashboard</h2>
+
+  <div class="row g-4">
+    <!-- Appointments Today -->
+    <div class="col-md-4">
+      <div class="card dashboard-card text-center p-4 bg-success text-white">
+        <h4>Appointments Today</h4>
+        <h2>{{ appointments_today }}</h2>
+      </div>
+    </div>
+
+    <!-- Pending Appointments -->
+    <div class="col-md-4">
+      <div class="card dashboard-card text-center p-4 bg-warning text-dark">
+        <h4>Pending Appointments</h4>
+        <h2>{{ pending_appointments }}</h2>
+      </div>
+    </div>
+
+    <!-- New Patients -->
+    <div class="col-md-4">
+      <div class="card dashboard-card text-center p-4 bg-primary text-white">
+        <h4>New Patients Today</h4>
+        <h2>{{ new_patients }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mt-4">
+    <!-- Quick Links -->
+    <div class="col-md-3">
+      <a href="{% url 'appointments:list' %}" class="card-link">
+        <div class="card dashboard-card text-center p-4">
+          <h5>Manage Appointments</h5>
+          <p>View, update, or cancel appointments</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-3">
+      <a href="{% url 'patients:add_patient' %}" class="card-link">
+        <div class="card dashboard-card text-center p-4">
+          <h5>Register New Patient</h5>
+          <p>Quickly register a new patient</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-3">
+      <a href="{% url 'patients:all_patients' %}" class="card-link">
+        <div class="card dashboard-card text-center p-4">
+          <h5>Patient List</h5>
+          <p>View all patient profiles</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-3">
+      <a href="{% url 'billing:dashboard' %}" class="card-link">
+        <div class="card dashboard-card text-center p-4">
+          <h5>Billing</h5>
+          <p>Check invoices and payments</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

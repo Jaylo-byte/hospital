@@ -1,16 +1,16 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm, UserChangeForm, AuthenticationForm
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from .models import User
 
 # -----------------------------
 # User Registration Form
 # -----------------------------
 class UserRegisterForm(UserCreationForm):
-    email = forms.EmailField(required=True, help_text="Enter a valid email address")
-    
+    email = forms.EmailField(required=True)
+
     class Meta:
         model = User
-        fields = (
+        fields = [
             'username',
             'first_name',
             'last_name',
@@ -19,43 +19,53 @@ class UserRegisterForm(UserCreationForm):
             'role',
             'password1',
             'password2',
-        )
-        help_texts = {
-            'username': 'Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.',
+        ]
+        widgets = {
+            'username': forms.TextInput(attrs={'class': 'form-control'}),
+            'first_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'last_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'email': forms.EmailInput(attrs={'class': 'form-control'}),
+            'phone': forms.TextInput(attrs={'class': 'form-control'}),
+            'role': forms.Select(attrs={'class': 'form-select'}),
+            'password1': forms.PasswordInput(attrs={'class': 'form-control'}),
+            'password2': forms.PasswordInput(attrs={'class': 'form-control'}),
         }
 
     def clean_email(self):
         email = self.cleaned_data.get('email')
         if User.objects.filter(email=email).exists():
-            raise forms.ValidationError("Email address already registered.")
+            raise forms.ValidationError("This email address is already in use.")
         return email
 
+
 # -----------------------------
-# User Login Form
+# Login Form
 # -----------------------------
 class LoginForm(AuthenticationForm):
-    username = forms.CharField(max_length=254, widget=forms.TextInput(attrs={'autofocus': True}))
-    password = forms.CharField(label="Password", strip=False, widget=forms.PasswordInput)
+    username = forms.CharField(
+        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Username'})
+    )
+    password = forms.CharField(
+        widget=forms.PasswordInput(attrs={'class': 'form-control', 'placeholder': 'Password'})
+    )
+
 
 # -----------------------------
-# Profile Update Form
+# Profile Update Form (Simple)
 # -----------------------------
-class UserUpdateForm(UserChangeForm):
-    password = None  # Hide password field in profile update
-
+class UserUpdateForm(forms.ModelForm):
     class Meta:
         model = User
-        fields = ('first_name', 'last_name', 'email', 'phone', 'avatar')
+        fields = ['first_name', 'last_name', 'email', 'phone']
         widgets = {
-            'first_name': forms.TextInput(attrs={'placeholder': 'First Name'}),
-            'last_name': forms.TextInput(attrs={'placeholder': 'Last Name'}),
-            'email': forms.EmailInput(attrs={'placeholder': 'Email'}),
-            'phone': forms.TextInput(attrs={'placeholder': 'Phone'}),
+            'first_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'last_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'email': forms.EmailInput(attrs={'class': 'form-control'}),
+            'phone': forms.TextInput(attrs={'class': 'form-control'}),
         }
 
     def clean_email(self):
         email = self.cleaned_data.get('email')
-        qs = User.objects.exclude(pk=self.instance.pk).filter(email=email)
-        if qs.exists():
+        if User.objects.exclude(pk=self.instance.pk).filter(email=email).exists():
             raise forms.ValidationError("This email is already used by another account.")
         return email

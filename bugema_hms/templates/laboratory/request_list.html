@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Lab Requests</h2>
+  <a href="{% url 'laboratory:create' %}" class="btn btn-primary mb-3">New Request</a>
+
+  {% if requests %}
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Test</th>
+          <th>Patient</th>
+          <th>Requested By</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in requests %}
+          <tr>
+            <td>{{ r.test_name }}</td>
+            <td>{{ r.patient.user.get_full_name }}</td>
+            <td>{{ r.requested_by.get_full_name }}</td>
+            <td>{{ r.get_status_display }}</td>
+            <td>{{ r.date_requested|date:"Y-m-d H:i" }}</td>
+            <td>
+              <a href="{% url 'laboratory:detail' r.pk %}" class="btn btn-sm btn-info">View</a>
+              {% if user.role == 'lab' and r.status != 'completed' %}
+                <a href="{% url 'laboratory:enter_result' r.pk %}" class="btn btn-sm btn-success">Enter Result</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No lab requests found.</p>
+  {% endif %}
+</div>
+{% endblock %}

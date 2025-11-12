@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+
+  <h2 class="text-center mb-4">Admin Dashboard</h2>
+
+  <div class="row g-4">
+
+    <!-- Total Patients -->
+    <div class="col-md-3">
+      <div class="card dashboard-card text-center p-4 bg-primary text-white">
+        <h4>Total Patients</h4>
+        <h2>{{ total_patients }}</h2>
+      </div>
+    </div>
+
+    <!-- Appointments Today -->
+    <div class="col-md-3">
+      <div class="card dashboard-card text-center p-4 bg-success text-white">
+        <h4>Appointments Today</h4>
+        <h2>{{ appointments_today }}</h2>
+      </div>
+    </div>
+
+    <!-- Pending Bills -->
+    <div class="col-md-3">
+      <div class="card dashboard-card text-center p-4 bg-warning text-dark">
+        <h4>Pending Bills</h4>
+        <h2>{{ pending_bills }}</h2>
+      </div>
+    </div>
+
+    <!-- Low Stock Medicines -->
+    <div class="col-md-3">
+      <div class="card dashboard-card text-center p-4 bg-danger text-white">
+        <h4>Low Stock Medicines</h4>
+        <h2>{{ low_stock_medicines }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="row g-4 mt-4">
+
+    <!-- Quick Links as Cards -->
+    <div class="col-md-3">
+      <a href="{% url 'patients:all_patients' %}" class="card-link">
+        <div class="card dashboard-card text-center p-4">
+          <h5>Manage Patients</h5>
+          <p>View, update, or delete patient records</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-3">
+      <a href="{% url 'appointments:list' %}" class="card-link">
+        <div class="card dashboard-card text-center p-4">
+          <h5>Appointments</h5>
+          <p>Manage all appointments</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-3">
+  <a href="{% url 'admissions:list' %}" class="card-link">
+    <div class="card dashboard-card text-center p-4 bg-info text-white">
+      <h5>Admitted Patients</h5>
+      <p>View all current admissions</p>
+    </div>
+  </a>
+</div>
+
+
+    <div class="col-md-3">
+      <a href="{% url 'billing:dashboard' %}" class="card-link">
+        <div class="card dashboard-card text-center p-4">
+          <h5>Billing</h5>
+          <p>Check invoices and payments</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-3">
+      <a href="{% url 'pharmacy:inventory' %}" class="card-link">
+        <div class="card dashboard-card text-center p-4">
+          <h5>Pharmacy</h5>
+          <p>Check medicine stock</p>
+        </div>
+      </a>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="row g-4 mt-5">
+  <!-- Bar Chart: Appointments This Week -->
+  <div class="col-md-6">
+    <div class="card p-4 dashboard-card">
+      <h5 class="text-center mb-3">Appointments (Last 7 Days)</h5>
+      <canvas id="appointmentsChart"></canvas>
+    </div>
+  </div>
+
+
+
+  <!-- Pie Chart: Billing Status -->
+  <div class="col-md-6">
+    <div class="card p-4 dashboard-card">
+      <h5 class="text-center mb-3">Billing Status</h5>
+      <canvas id="billingChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Bar Chart: Appointments
+  const ctx = document.getElementById('appointmentsChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: {{ chart_dates|safe }},
+      datasets: [{
+        label: 'Appointments',
+        data: {{ chart_appointment_counts|safe }},
+        backgroundColor: '#004aad'
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+
+  // Pie Chart: Billing
+  const ctx2 = document.getElementById('billingChart').getContext('2d');
+  new Chart(ctx2, {
+    type: 'pie',
+    data: {
+      labels: ['Paid', 'Pending'],
+      datasets: [{
+        label: 'Invoices',
+        data: [{{ total_paid }}, {{ total_pending }}],
+        backgroundColor: ['#28a745', '#ffc107']
+      }]
+    },
+    options: { responsive: true }
+  });
+</script>
+
+{% endblock %}

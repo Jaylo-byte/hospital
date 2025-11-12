@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card p-4">
+    <h4>Admission #{{ admission.pk }}</h4>
+    <p><strong>Patient:</strong> {{ admission.patient.user.get_full_name }}</p>
+    <p><strong>Bed:</strong> {{ admission.bed }}</p>
+    <p><strong>Doctor:</strong> {{ admission.doctor.get_full_name }}</p>
+    <p><strong>Admitted:</strong> {{ admission.admission_date|date:"d M Y H:i" }}</p>
+    <p><strong>Discharge:</strong> {{ admission.discharge_date|date:"d M Y H:i" }}</p>
+    <p><strong>Days:</strong> {{ admission.days_admitted }}</p>
+    <p><strong>Bed rate:</strong> {{ admission.bed_daily_rate }}</p>
+    <p><strong>Total bed charge:</strong> {{ admission.total_bed_charge }}</p>
+    <hr>
+    <p><strong>Diagnosis:</strong> {{ admission.diagnosis }}</p>
+    <p><strong>Notes:</strong> {{ admission.notes }}</p>
+
+    {% if not admission.is_discharged and (user.role in 'admin doctor receptionist') %}
+      <form method="post" action="{% url 'admissions:discharge' admission.pk %}">
+        {% csrf_token %}
+        <button class="btn btn-danger">Discharge Patient</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

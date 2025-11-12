@@ -1,0 +1,24 @@
+from django.test import TestCase
+from django.urls import reverse
+from accounts.models import User
+from patients.models import PatientProfile
+from .models import LabTestType, LabTestRequest
+
+class LaboratoryTests(TestCase):
+    def setUp(self):
+        # create users and patient(s), lab type
+        self.doctor = User.objects.create_user(username='doc', password='pass', role='doctor')
+        self.patient_user = User.objects.create_user(username='pat', password='pass', role='patient')
+        self.patient = PatientProfile.objects.create(user=self.patient_user)
+        self.lab_type = LabTestType.objects.create(name='CBC', suggested_price=5000)
+
+    def test_create_lab_request(self):
+        self.client.login(username='doc', password='pass')
+        resp = self.client.post(reverse('laboratory:create'), {
+            'patient': self.patient.pk,
+            'test_type': self.lab_type.pk,
+            'test_name': 'Full Blood Count',
+            'price': 5000
+        })
+        self.assertEqual(resp.status_code, 302)
+        self.assertTrue(LabTestRequest.objects.filter(test_name='Full Blood Count').exists())

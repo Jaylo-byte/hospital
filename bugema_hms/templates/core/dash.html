@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Welcome, {{ user.first_name }} ({{ user.get_role_display }})</h2>
+
+  <div class="row g-4">
+
+    {% if user.role == 'admin' %}
+      <div class="col-md-4">
+        <a href="{% url 'patients:all_patients' %}" class="card-link">
+          <div class="card dashboard-card text-center p-4">
+            <h4>Manage Patients</h4>
+            <p>View, update, and delete patient records</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-4">
+        <a href="{% url 'billing:dashboard' %}" class="card-link">
+          <div class="card dashboard-card text-center p-4">
+            <h4>Billing System</h4>
+            <p>Handle payments, medicines, and invoices</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-4">
+        <a href="{% url 'appointments:list' %}" class="card-link">
+          <div class="card dashboard-card text-center p-4">
+            <h4>Appointments</h4>
+            <p>Manage bookings and schedules</p>
+          </div>
+        </a>
+      </div>
+    {% endif %}
+
+    {% if user.role == 'doctor' %}
+      <div class="col-md-4">
+        <a href="{% url 'patients:all_patients' %}" class="card-link">
+          <div class="card dashboard-card text-center p-4">
+            <h4>My Patients</h4>
+            <p>View assigned patients and their history</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-4">
+        <a href="{% url 'appointments:list' %}" class="card-link">
+          <div class="card dashboard-card text-center p-4">
+            <h4>Appointments</h4>
+            <p>See your appointments and schedules</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-4">
+        <a href="{% url 'laboratory:dashboard' %}" class="card-link">
+          <div class="card dashboard-card text-center p-4">
+            <h4>Laboratory</h4>
+            <p>Access test requests and results</p>
+          </div>
+        </a>
+      </div>
+    {% endif %}
+
+    {% if user.role == 'patient' %}
+      <div class="col-md-6">
+        <a href="{% url 'patients:my_profile' %}" class="card-link">
+          <div class="card dashboard-card text-center p-4">
+            <h4>My Profile</h4>
+            <p>View and update your personal details</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6">
+        <a href="{% url 'appointments:list' %}" class="card-link">
+          <div class="card dashboard-card text-center p-4">
+            <h4>Appointments</h4>
+            <p>Book and check your appointment status</p>
+          </div>
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

@@ -1,61 +1,48 @@
-from django.contrib.auth.models import AbstractUser
 from django.db import models
-from django.utils.translation import gettext_lazy as _
+from django.contrib.auth.models import AbstractUser
+
+def user_avatar_path(instance, filename):
+    """
+    Upload avatar to MEDIA_ROOT/avatars/user_<id>/<filename>
+    """
+    return f'avatars/user_{instance.id}/{filename}'
 
 class User(AbstractUser):
-    """
-    Custom user model for Bugema University Hospital Management System.
-    Includes roles, phone number, and optional avatar.
-    """
-
-    # Define roles
-    PATIENT = 'patient'
-    DOCTOR = 'doctor'
-    RECEPTIONIST = 'receptionist'
-    LAB = 'lab'
-    PHARMACIST = 'pharmacist'
-    ADMIN = 'admin'
-
     ROLE_CHOICES = [
-        (PATIENT, 'Patient'),
-        (DOCTOR, 'Doctor'),
-        (RECEPTIONIST, 'Receptionist'),
-        (LAB, 'Lab Technician'),
-        (PHARMACIST, 'Pharmacist'),
-        (ADMIN, 'Admin'),
+        ('admin', 'Admin'),
+        ('doctor', 'Doctor'),
+        ('patient', 'Patient'),
+        ('receptionist', 'Receptionist'),
+        ('lab', 'Lab'),
+        ('pharmacist', 'Pharmacist'),
+        ('nurse', 'Nurse'),
     ]
 
-    role = models.CharField(
-        max_length=20,
-        choices=ROLE_CHOICES,
-        default=PATIENT,
-        help_text=_("Role of the user in the hospital system")
-    )
-
-    phone = models.CharField(
-        _('phone number'),
-        max_length=20,
-        blank=True,
-        null=True,
-        help_text=_("Optional contact phone number")
-    )
-
-    avatar = models.ImageField(
-        upload_to='avatars/',
-        blank=True,
-        null=True,
-        help_text=_("Optional profile picture")
-    )
+    email = models.EmailField(unique=True)
+    phone = models.CharField(max_length=20, blank=True, null=True)
+    role = models.CharField(max_length=20, choices=ROLE_CHOICES)
+    avatar = models.ImageField(upload_to=user_avatar_path, null=True, blank=True)
 
     def __str__(self):
-        return f"{self.get_full_name() or self.username} ({self.role})"
+        return f"{self.username} ({self.role})"
 
-    # Helper methods
+    # Role helper methods
     def is_patient(self):
-        return self.role == self.PATIENT
+        return self.role == 'patient'
 
     def is_doctor(self):
-        return self.role == self.DOCTOR
+        return self.role == 'doctor'
 
     def is_receptionist(self):
-        return self.role == self.RECEPTIONIST
+        return self.role == 'receptionist'
+
+    def is_admin(self):
+        return self.role == 'admin'
+
+    def is_lab(self):
+        return self.role == 'lab'
+
+    def is_pharmacist(self):
+        return self.role == 'pharmacist'
+
+    

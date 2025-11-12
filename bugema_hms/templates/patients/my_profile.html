@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="text-primary mb-4">My Profile</h2>
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <p><strong>Full Name:</strong> {{ profile.user.get_full_name }}</p>
+      <p><strong>Date of Birth:</strong> {{ profile.date_of_birth }}</p>
+      <p><strong>Gender:</strong> {{ profile.gender|title }}</p>
+      <p><strong>Blood Group:</strong> {{ profile.blood_group }}</p>
+      <p><strong>Phone:</strong> {{ profile.phone_number }}</p>
+      <p><strong>Address:</strong> {{ profile.address }}</p>
+      <p><strong>Allergies:</strong> {{ profile.allergies }}</p>
+      <p><strong>Medical History:</strong> {{ profile.medical_history }}</p>
+      <a href="{% url 'patients:edit_profile' %}" class="btn btn-primary mt-3">Edit Profile</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

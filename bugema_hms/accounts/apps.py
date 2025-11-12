@@ -6,8 +6,5 @@ class AccountsConfig(AppConfig):
     name = 'accounts'
 
     def ready(self):
-        # Import signals when the app is ready
-        try:
             import accounts.signals  # noqa: F401
-        except Exception:
-            pass
+       

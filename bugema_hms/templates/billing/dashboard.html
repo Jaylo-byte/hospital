@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Billing Dashboard{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="text-primary mb-4">Billing Dashboard</h2>
+
+  <!-- Summary Cards -->
+  <div class="row text-center">
+    <div class="col-md-3 mb-3">
+      <div class="card border-primary shadow-sm">
+        <div class="card-body">
+          <h5>Total Invoices</h5>
+          <h3>{{ total_invoices }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card border-success shadow-sm">
+        <div class="card-body">
+          <h5>Total Revenue</h5>
+          <h3>${{ total_revenue }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card border-warning shadow-sm">
+        <div class="card-body">
+          <h5>Pending</h5>
+          <h3>{{ pending_invoices }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card border-info shadow-sm">
+        <div class="card-body">
+          <h5>Paid</h5>
+          <h3>{{ paid_invoices }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="row mt-4">
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">Payment Method Breakdown</div>
+        <div class="card-body">
+          <canvas id="paymentChart"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-header bg-success text-white">Monthly Revenue</div>
+        <div class="card-body">
+          <canvas id="revenueChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const paymentCtx = document.getElementById('paymentChart').getContext('2d');
+  const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+
+  const paymentChart = new Chart(paymentCtx, {
+    type: 'pie',
+    data: {
+      labels: {{ payment_labels|safe }},
+      datasets: [{
+        data: {{ payment_values|safe }},
+        backgroundColor: ['#36A2EB', '#FF6384', '#FFCE56'],
+      }]
+    },
+  });
+
+  const revenueChart = new Chart(revenueCtx, {
+    type: 'line',
+    data: {
+      labels: {{ months|safe }},
+      datasets: [{
+        label: 'Monthly Revenue',
+        data: {{ monthly_totals|safe }},
+        fill: true,
+        borderColor: '#4BC0C0',
+        tension: 0.3
+      }]
+    },
+  });
+</script>
+{% endblock %}

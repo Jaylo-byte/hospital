@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Lab Request Details</h2>
+  <div class="card p-3">
+    <p><strong>Test:</strong> {{ lab_request.test_name }}</p>
+    <p><strong>Patient:</strong> {{ lab_request.patient.user.get_full_name }}</p>
+    <p><strong>Requested By:</strong> {{ lab_request.requested_by.get_full_name }}</p>
+    <p><strong>Status:</strong> {{ lab_request.get_status_display }}</p>
+    <p><strong>Notes:</strong> {{ lab_request.notes }}</p>
+    {% if lab_request.result %}
+      <hr>
+      <h5>Result</h5>
+      <p>{{ lab_request.result.result_text|linebreaks }}</p>
+      {% if lab_request.result.result_file %}
+        <p><a href="{{ lab_request.result.result_file.url }}">Download Result File</a></p>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

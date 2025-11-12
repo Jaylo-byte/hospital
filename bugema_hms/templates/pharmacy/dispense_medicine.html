@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Dispense Medicine{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h3 class="text-primary fw-bold mb-3">💊 Dispense Medicine</h3>
+  <div class="card shadow-sm p-4">
+    <h5 class="text-muted">Prescription Details</h5>
+    <ul>
+      <li><strong>Patient:</strong> {{ prescription.patient.user.username }}</li>
+      <li><strong>Medicine:</strong> {{ prescription.medicine.name }}</li>
+      <li><strong>Dosage:</strong> {{ prescription.dosage }}</li>
+      <li><strong>Prescribed Quantity:</strong> {{ prescription.quantity_prescribed }}</li>
+    </ul>
+    <hr>
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-success">Dispense & Bill</button>
+      <a href="{% url 'pharmacy:prescription_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
